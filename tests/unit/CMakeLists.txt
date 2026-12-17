@@ -1,0 +1,7 @@
+add_executable(timber_unit_tests smoke_test.cpp)
+target_link_libraries(timber_unit_tests PRIVATE GTest::gtest_main)
+timber_set_warnings(timber_unit_tests)
+timber_apply_clang_tidy(timber_unit_tests)
+
+include(GoogleTest)
+gtest_discover_tests(timber_unit_tests)
